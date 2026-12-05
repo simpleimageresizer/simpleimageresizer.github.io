@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Redimensionar imagem online grátis — Mude o tamanho das suas fotos</title>
+<meta name="description" content="Redimensione imagens online grátis: mude a largura, a altura e o formato (JPG, PNG, WebP) e reduza o tamanho do ficheiro no seu navegador. Rápido, privado e sem registo.">
+<meta name="google-site-verification" content="_-BRUVU3ety-sxMiKPLYXIAc3S__Jb0sioMftiq5Fuo" />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L9E8XYBW71"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-L9E8XYBW71');
+</script>
+<meta name="keywords" content="redimensionar imagem, redimensionar imagens, mudar tamanho imagem, redimensionar foto, redimensionar jpg, redimensionar png, redimensionar webp, comprimir imagem">
+<link rel="canonical" href="https://simpleimageresizer.github.io/redimensionar-imagem.html" />
+<link rel="alternate" hreflang="es" href="https://simpleimageresizer.github.io/redimensionar-imagen.html" />
+<link rel="alternate" hreflang="pt" href="https://simpleimageresizer.github.io/redimensionar-imagem.html" />
+<link rel="alternate" hreflang="de" href="https://simpleimageresizer.github.io/bild-verkleinern.html" />
+<link rel="alternate" hreflang="x-default" href="https://simpleimageresizer.github.io/" />
+<meta property="og:title" content="Redimensionar imagem online grátis — Mude o tamanho das suas fotos">
+<meta property="og:description" content="Redimensione imagens online grátis: mude a largura, a altura e o formato (JPG, PNG, WebP) e reduza o tamanho do ficheiro no seu navegador. Rápido, privado e sem registo.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://simpleimageresizer.github.io/redimensionar-imagem.html">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🖼️</text></svg>">
+<style>.lang-select{font:inherit;font-weight:600;color:var(--text);background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px;cursor:pointer;max-width:170px}.lang-select:focus{outline:none;border-color:var(--accent)}</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="https://simpleimageresizer.github.io/"><span class="mark">🖼️</span>Redimensionar<b> Imagem</b></a>
+    <button type="button" class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+<nav class="main">
+      <a href="https://simpleimageresizer.github.io/">Início</a>
+      <a href="about.html">Sobre nós</a>
+      <a href="contact.html">Contacto</a>
+      <a href="privacy-policy.html">Política de privacidade</a>
+      <select class="lang-select" aria-label="Idioma" onchange="window.location.href=this.value">
+        <option value="https://simpleimageresizer.github.io/">English</option>
+        <option value="redimensionar-imagen.html">Español</option>
+        <option value="redimensionar-imagem.html" selected>Português</option>
+        <option value="bild-verkleinern.html">Deutsch</option>
+      </select>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <h1>Redimensionar Imagem</h1>
+    <p class="lede">Redimensione qualquer imagem em segundos: mude a sua largura, a sua altura ou o tamanho do ficheiro diretamente no seu navegador. Grátis, privado e sem registo.</p>
+  </div>
+
+  <!-- Redimensionar imagem — ferramenta -->
+  <div class="tool-card" id="tool">
+    <div class="drop-zone" id="dropZone" tabindex="0" role="button" aria-label="Escolha uma imagem para redimensionar">
+      <span class="drop-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#374151" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M6 11l6 6 6-6"/><path d="M4 21h16"/></svg>
+      </span>
+      <p class="drop-text">Arraste e largue a sua imagem aqui ou clique para procurar</p>
+      <button type="button" class="btn-purple" id="selectImageBtn">Escolher imagem</button>
+      <input type="file" id="fileInput" accept="image/*" hidden>
+    </div>
+
+    <div class="file-info" id="fileInfo">
+      <img id="previewImg" alt="A sua imagem escolhida">
+      <div>
+        <div class="file-name" id="fileName"></div>
+        <div class="file-meta" id="fileMeta"></div>
+      </div>
+    </div>
+
+    <div class="crop-stage-wrap" id="cropStageWrap">
+      <div class="crop-stage" id="cropStage">
+        <img id="cropImg" alt="Imagem para recortar" draggable="false">
+        <div class="crop-box" id="cropBox">
+          <span class="crop-handle tl"></span><span class="crop-handle tr"></span>
+          <span class="crop-handle bl"></span><span class="crop-handle br"></span>
+        </div>
+      </div>
+      <p class="crop-caption" id="cropCaption"></p>
+    </div>
+
+    <div class="tool-divider"></div>
+
+    <div class="settings">
+      <div class="setting-row">
+        <label for="dimWidth">Dimensões</label>
+        <div class="setting-controls">
+          <div class="dim-inputs">
+            <input type="number" id="dimWidth" placeholder="Largura" min="1" aria-label="Largura">
+            <span class="times" aria-hidden="true">×</span>
+            <input type="number" id="dimHeight" placeholder="Altura" min="1" aria-label="Altura">
+            <select id="dimUnit" aria-label="Unidade de dimensões">
+              <option value="pixel" selected>pixéis</option>
+              <option value="percent">percentagem</option>
+            </select>
+          </div>
+          <label class="keep-aspect"><input type="checkbox" id="keepAspect"> Manter proporção</label>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <label for="formatSelect">Formato</label>
+        <div class="setting-controls">
+          <select id="formatSelect" class="wide">
+            <option value="jpg" selected>JPG</option>
+            <option value="png">PNG</option>
+            <option value="webp">WebP</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <span class="setting-label">Tamanho de ficheiro pretendido
+          <span class="help-icon" tabindex="0">?<span class="help-tip">Opcional. Baixamos a qualidade apenas o necessário para que o ficheiro fique abaixo deste tamanho. Funciona com JPG e WebP. O PNG não tem perdas, por isso o tamanho pretendido não se aplica.</span></span>
+        </span>
+        <div class="setting-controls">
+          <div class="target-inputs">
+            <input type="number" id="targetSize" placeholder="Deixe vazio se não houver limite" min="0" step="any" aria-label="Tamanho de ficheiro pretendido">
+            <select id="targetUnit" aria-label="Unidade de tamanho de ficheiro pretendido">
+              <option value="mb" selected>MB</option>
+              <option value="kb">KB</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="resize-action">
+      <button type="button" class="btn-purple resize-btn" id="resizeBtn" disabled>Redimensionar imagem</button>
+      <p class="resize-hint" id="resizeHint">Escolha primeiro uma imagem para redimensionar.</p>
+      <p class="error-box" id="errorBox" role="alert"></p>
+    </div>
+
+    <div class="result" id="resultBox">
+      <h3>A sua imagem redimensionada</h3>
+      <img id="resultImg" alt="Imagem redimensionada">
+      <p class="result-meta" id="resultDims"></p>
+      <p class="result-note" id="resultNote"></p>
+      <div class="result-actions">
+        <button type="button" class="btn-purple" id="downloadBtn">Descarregar</button>
+        <button type="button" class="link-btn" id="againLink">Redimensionar outra imagem</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="block related-tools">
+    <h3>Ferramentas relacionadas</h3>
+    <ul>
+      <li><a href="512x512-pixels-image-resize.html">Redimensionar imagem para 512×512 pixéis</a></li>
+      <li><a href="6000x6000-pixels-image-resize.html">Redimensionar imagem para 6000×6000 pixéis</a></li>
+      <li><a href="600x600-pixels-image-resize.html">Redimensionar imagem para 600×600 pixéis</a></li>
+      <li><a href="100x100-pixels-image-resize.html">Redimensionar imagem para 100×100 pixéis</a></li>
+      <li><a href="1024x576-pixels-image-resize.html">Redimensionar imagem para 1024×576 pixéis</a></li>
+      <li><a href="1080x1080-pixels-image-resize.html">Redimensionar imagem para 1080×1080 pixéis</a></li>
+      <li><a href="128x128-pixels-image-resize.html">Redimensionar imagem para 128×128 pixéis</a></li>
+      <li><a href="1280x720-pixels-image-resize.html">Redimensionar imagem para 1280×720 pixéis</a></li>
+      <li><a href="1400x1400-pixels-image-resize.html">Redimensionar imagem para 1400×1400 pixéis</a></li>
+      <li><a href="1500x1000-pixels-image-resize.html">Redimensionar imagem para 1500×1000 pixéis</a></li>
+      <li><a href="1500x1500-pixels-image-resize.html">Redimensionar imagem para 1500×1500 pixéis</a></li>
+      <li><a href="150x150-pixels-image-resize.html">Redimensionar imagem para 150×150 pixéis</a></li>
+      <li><a href="1600x1600-pixels-image-resize.html">Redimensionar imagem para 1600×1600 pixéis</a></li>
+      <li><a href="16x16-pixels-image-resize.html">Redimensionar imagem para 16×16 pixéis</a></li>
+      <li><a href="1920x1080-pixels-image-resize.html">Redimensionar imagem para 1920×1080 pixéis</a></li>
+      <li><a href="1920x1200-pixels-image-resize.html">Redimensionar imagem para 1920×1200 pixéis</a></li>
+      <li><a href="1920x1920-pixels-image-resize.html">Redimensionar imagem para 1920×1920 pixéis</a></li>
+      <li><a href="1x1-pixels-image-resize.html">Redimensionar imagem para 1×1 pixéis</a></li>
+      <li><a href="200x200-pixels-image-resize.html">Redimensionar imagem para 200×200 pixéis</a></li>
+      <li><a href="250x250-pixels-image-resize.html">Redimensionar imagem para 250×250 pixéis</a></li>
+      <li><a href="2560x1440-pixels-image-resize.html">Redimensionar imagem para 2560×1440 pixéis</a></li>
+      <li><a href="256x256-pixels-image-resize.html">Redimensionar imagem para 256×256 pixéis</a></li>
+      <li><a href="3000x1500-pixels-image-resize.html">Redimensionar imagem para 3000×1500 pixéis</a></li>
+      <li><a href="3000x3000-pixels-image-resize.html">Redimensionar imagem para 3000×3000 pixéis</a></li>
+    </ul>
+  </section>
+
+    <section class="block">
+    <h2>O que é redimensionar uma imagem?</h2>
+    <p>Redimensionar uma imagem é mudar o seu tamanho: a largura e a altura em pixéis, e muitas vezes também o peso do ficheiro. Uma foto acabada de tirar com o telemóvel pode ter 4.000 pixéis de largura e pesar vários megabytes, muito mais do que aquilo que um site, uma foto de perfil ou um anexo de e-mail precisa. Ao redimensioná-la, fica com o tamanho de que realmente precisa, por isso carrega mais depressa, encaixa onde deve estar e ocupa menos espaço.</p>
+    <p>Este redimensionador funciona por completo no seu navegador. A sua imagem nunca é carregada para nenhum servidor, nunca é guardada em lado nenhum e ninguém a vê. Escolha um ficheiro, defina o tamanho que quer e transfira o resultado. É só isto.</p>
+  </section>
+
+    <section class="block">
+    <h2>Como redimensionar uma imagem em 4 passos</h2>
+    <ol class="steps">
+      <li><h3>Escolha a sua imagem</h3><p>Arraste a sua imagem para a caixa acima ou toque em «Escolher imagem» e escolha um ficheiro do seu dispositivo. Vai ver logo uma pré-visualização com o seu tamanho original.</p></li>
+      <li><h3>Defina as dimensões</h3><p>Escreva a largura ou a altura que quer em pixéis, ou mude para percentagem para a reduzir em proporção. «Manter proporção» vem desligado por predefinição, por isso a largura e a altura são totalmente livres: defina cada uma exatamente como quiser. Ligue-o se quiser manter a forma da fotografia e evitar que fique esticada. Sobre a pré-visualização aparece uma caixa de recorte que mostra exatamente o que vai ser guardado: arraste-a para escolher a parte da fotografia que mais importa.</p></li>
+      <li><h3>Escolha o formato e o tamanho pretendido</h3><p>Escolha JPG para fotografias, PNG quando precisar de transparência ou WebP para os ficheiros mais pequenos. Se o ficheiro tiver de ficar abaixo de um certo tamanho, escreva um tamanho de ficheiro pretendido e ajustaremos a qualidade para o conseguir.</p></li>
+      <li><h3>Redimensione e transfira</h3><p>Toque em «Redimensionar imagem», confira a pré-visualização e o novo tamanho do ficheiro e depois transfira a sua cópia redimensionada. Quer outro tamanho? Toque em «Redimensionar outra imagem» e comece de novo.</p></li>
+    </ol>
+  </section>
+
+    <section class="block">
+    <h2>Porque deve redimensionar imagens?</h2>
+    <div class="cards">
+      <div class="card"><h3>Sites mais rápidos</h3><p>As imagens grandes são a razão mais comum para as páginas carregarem devagar. Uma imagem redimensionada pode ser dez vezes mais pequena e parecer exatamente igual no ecrã.</p></div>
+      <div class="card"><h3>Respeite os limites de carregamento</h3><p>Formulários, portais de emprego, lojas e perfis sociais limitam o tamanho das imagens. Redimensionar deixa a sua foto abaixo do limite sem a recortar.</p></div>
+      <div class="card"><h3>Poupe armazenamento</h3><p>Milhares de fotografias em tamanho original enchem depressa um telemóvel ou um disco. As cópias mais pequenas guardam as memórias e libertam espaço.</p></div>
+      <div class="card"><h3>O tamanho certo para cada uso</h3><p>Uma foto de perfil não precisa de 4.000 pixéis e uma miniatura não precisa de um ficheiro de 5 MB. Ajuste o tamanho ao sítio onde a imagem vai ser mostrada.</p></div>
+    </div>
+  </section>
+
+    <section class="block">
+    <h2>JPG, PNG ou WebP</h2>
+    <p class="intro">O formato que escolher muda o tamanho do ficheiro e o que a imagem consegue fazer. Aqui fica a versão curta:</p>
+    <table class="compare">
+      <tr><th>Formato</th><th>Melhor para</th><th>Transparência</th><th>Tamanho do ficheiro</th></tr>
+      <tr><td>JPG</td><td>Fotografias e imagens do dia a dia</td><td>Não</td><td>Pequeno — a qualidade pode ser reduzida para o diminuir</td></tr>
+      <tr><td>PNG</td><td>Logótipos, ícones e capturas de ecrã</td><td>Sim</td><td>Maior — sem perdas, cada pixel é mantido exatamente</td></tr>
+      <tr><td>WebP</td><td>Imagens para a Web onde o tamanho importa</td><td>Sim</td><td>O mais pequeno na maioria dos casos, com boa qualidade</td></tr>
+    </table>
+    <p>Não sabe qual escolher? O JPG é a escolha segura para fotografias. Escolha WebP quando quiser o ficheiro mais pequeno, e PNG só quando precisar de um fundo transparente ou de contornos perfeitos.</p>
+  </section>
+
+    <section class="block">
+    <h2>Dicas para melhores resultados</h2>
+    <ul class="tips">
+      <li>Ligue «Manter proporção» quando quiser manter a forma original: caso contrário, os rostos e os círculos podem ficar esticados.</li>
+      <li>Reduza por percentagem quando só quiser que fique «mais ou menos a metade»: 50% costuma ser um bom ponto de partida.</li>
+      <li>Para fotografias, o JPG com a qualidade predefinida chega para a Web; só a aumente se vir a diferença.</li>
+      <li>Ampliar uma imagem pequena para além do seu tamanho original vai deixá-la desfocada: redimensionar funciona melhor quando se reduz.</li>
+      <li>Se um JPG continuar demasiado grande para o seu tamanho pretendido, experimente primeiro dimensões menores.</li>
+      <li>Comece sempre pelo ficheiro original, com a maior qualidade: redimensionar uma cópia de uma cópia perde detalhe duas vezes.</li>
+    </ul>
+  </section>
+
+    <section class="block faq">
+    <h2>Perguntas frequentes</h2>
+    <details><summary>Este redimensionador de imagens é grátis?</summary>
+    <p>Sim, totalmente grátis. Não há limite de imagens, não precisa de conta e as suas fotografias não ficam com marca de água.</p></details>
+    <details><summary>As minhas imagens são carregadas para algum lado?</summary>
+    <p>Não. Tudo acontece no seu próprio dispositivo, no seu navegador. A sua imagem nunca é enviada para um servidor, nunca é guardada nem partilhada: quando fecha a página, desaparece.</p></details>
+    <details><summary>Que formatos de imagem posso redimensionar?</summary>
+    <p>Pode abrir qualquer imagem comum que o seu navegador consiga ler: JPG, PNG, WebP, GIF, BMP e mais. O resultado é guardado como JPG, PNG ou WebP, o que escolher.</p></details>
+    <details><summary>Posso redimensionar sem perder qualidade?</summary>
+    <p>Ao reduzir, a fotografia fica sempre nítida, porque está a deitar fora pixéis a mais, não a inventar pixéis novos. O PNG não tem perdas, por isso mantém cada pixel exatamente. O JPG e o WebP perdem um pouco de qualidade para poupar espaço, e a opção de tamanho de ficheiro pretendido controla quanto.</p></details>
+    <details><summary>Há um tamanho máximo de imagem?</summary>
+    <p>Pode redimensionar imagens até 8.000 pixéis no lado mais comprido. Os ficheiros grandes dos telemóveis atuais funcionam bem: o trabalho é feito pelo seu navegador, por isso uma ligação lenta nunca é um problema.</p></details>
+    <details><summary>Porque é que o meu PNG continua grande?</summary>
+    <p>O PNG não tem perdas, por isso não consegue trocar qualidade por tamanho como o JPG e o WebP. Se precisar de um ficheiro pequeno, mude o formato para JPG ou WebP e defina um tamanho de ficheiro pretendido.</p></details>
+    <details><summary>Posso tornar uma imagem maior?</summary>
+    <p>Sim: pode escrever dimensões maiores do que as originais, ou uma percentagem acima de 100%. Mas uma imagem ampliada vai parecer mais suave e desfocada do que a original, porque não é possível acrescentar detalhe novo.</p></details>
+    <details><summary>Posso escolher que parte da imagem é guardada?</summary>
+    <p>Sim. Quando define dimensões com uma forma diferente da da sua imagem, aparece uma caixa de recorte sobre a pré-visualização. Arraste-a para a parte que quer manter: só essa zona é redimensionada e transferida. Se mantiver a forma original, usa-se a imagem toda e não é preciso recortar.</p></details>
+    <details><summary>O que faz o tamanho de ficheiro pretendido?</summary>
+    <p>É opcional. Se definir um, a ferramenta baixa a qualidade do JPG ou do WebP apenas o necessário para que o ficheiro fique abaixo desse tamanho. Se nem com a qualidade mais baixa chegar ao objetivo, diz-lhe isso e dá-lhe o ficheiro mais pequeno que consegue fazer.</p></details>
+    <details><summary>Funciona no meu telemóvel?</summary>
+    <p>Sim. A ferramenta funciona em qualquer navegador moderno em telemóveis, tablets, portáteis e computadores: não precisa de instalar nenhuma aplicação.</p></details>
+    <details><summary>E se o ficheiro redimensionado continuar demasiado grande?</summary>
+    <p>Experimente primeiro dimensões menores: reduzir a largura e a altura para metade diminui o tamanho do ficheiro muito mais do que baixar a qualidade. Mudar de PNG para JPG ou WebP também ajuda.</p></details>
+  </section>
+
+    <div class="cta">
+    <h2>Redimensione a sua primeira imagem</h2>
+    <p>Grátis, privado, aqui mesmo no seu navegador: sem carregamentos, sem registo.</p>
+    <a class="btn" href="#tool">Redimensionar uma imagem</a>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>© 2026 ImageResizer — Ferramenta gratuita para redimensionar imagens online.</span>
+    <nav>
+      <a href="https://simpleimageresizer.github.io/">Início</a>
+      <a href="about.html">Sobre nós</a>
+      <a href="contact.html">Contacto</a>
+      <a href="privacy-policy.html">Política de privacidade</a>
+    </nav>
+  </div>
+</footer>
+<script src="app-pt.js"></script>
+</body>
+</html>
